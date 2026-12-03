@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>超星课程自动播放助手</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        color: #172033;
+        background: #f5f7fb;
+      }
+
+      body {
+        width: 318px;
+        margin: 0;
+        background: #f5f7fb;
+      }
+
+      main {
+        padding: 18px;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 17px;
+      }
+
+      .subtitle {
+        margin: 0 0 16px;
+        color: #697386;
+        font-size: 12px;
+      }
+
+      .card {
+        padding: 14px;
+        border: 1px solid #dfe5ef;
+        border-radius: 11px;
+        background: #fff;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 9px 0;
+      }
+
+      .row + .row {
+        border-top: 1px solid #edf0f5;
+      }
+
+      .label strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .label span {
+        color: #7a8493;
+        font-size: 11px;
+      }
+
+      input[type="checkbox"] {
+        width: 34px;
+        height: 20px;
+        margin: 0;
+        accent-color: #246bfd;
+        cursor: pointer;
+      }
+
+      input[type="number"] {
+        width: 64px;
+        box-sizing: border-box;
+        border: 1px solid #cfd6e2;
+        border-radius: 6px;
+        padding: 6px 7px;
+        font: inherit;
+        text-align: center;
+      }
+
+      select {
+        max-width: 132px;
+        border: 1px solid #cfd6e2;
+        border-radius: 6px;
+        padding: 5px 6px;
+        color: #172033;
+        background: #fff;
+        font: inherit;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: #246bfd;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: #e8eefb;
+        color: #264365;
+      }
+
+      .status {
+        min-height: 17px;
+        margin: 10px 1px 0;
+        color: #697386;
+        font-size: 11px;
+      }
+
+      .note {
+        margin: 13px 1px 0;
+        color: #8a5260;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>超星课程自动播放助手</h1>
+      <p class="subtitle">自动播放，结束后进入下一节</p>
+
+      <div class="card">
+        <label class="row">
+          <span class="label">
+            <strong>启用助手</strong>
+            <span>打开课程页面后自动运行</span>
+          </span>
+          <input id="enabled" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>页面最高倍速</strong>
+            <span>读取播放器倍速菜单并选择最高项</span>
+          </span>
+          <input id="maxSpeed" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>暂停后继续播放</strong>
+            <span>视频被意外暂停时自动恢复</span>
+          </span>
+          <input id="resumePaused" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>自动播放被拦截时静音</strong>
+            <span>仅在浏览器禁止有声自动播放时使用</span>
+          </span>
+          <input id="muteFallback" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>结束后等待</strong>
+            <span>给课程进度同步留出时间</span>
+          </span>
+          <input id="nextDelaySec" type="number" min="1" max="30" step="1">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>显示页面提示框</strong>
+            <span>位于课程页左下角</span>
+          </span>
+          <input id="showPanel" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>答题自动截图</strong>
+            <span>检测到作业/测验/考试时按页面类型截图</span>
+          </span>
+          <input id="captureQuiz" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span class="label">
+            <strong>考试截图模式</strong>
+            <span>请按平台实际考试模式手动选择</span>
+          </span>
+          <select id="examCaptureMode">
+            <option value="preview">整卷预览（不自动翻题）</option>
+            <option value="per-question">逐题手动下一题</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="retry" type="button">重试当前页面</button>
+        <button id="defaults" class="secondary" type="button">恢复默认</button>
+      </div>
+      <p id="status" class="status">设置会自动保存</p>
+      <p class="note">任务点完成后进入下一节；视频停滞或结束但未完成时，1 分钟无进度会强制进入下一节。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
