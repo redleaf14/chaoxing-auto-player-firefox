@@ -1,5 +1,5 @@
 # chaoxing-auto-player-firefox
-学习通自动播放视频,浏览PPT,答题截图(便于询问免费网页版AI)的edge浏览器扩展
+学习通自动播放视频,浏览PPT,答题截图(便于询问免费网页版AI)的firefox浏览器扩展
 
 这个浏览器扩展会：
 
